@@ -42,6 +42,15 @@ wanted the site to feel like an actual product rather than a demo, so there's
 also theming, a mobile layout with a bottom tab bar, and a few smaller
 features like a step-by-step cook mode and private per-recipe notes.
 
+### A note on development
+
+The version I submitted for grading is frozen as the `v1.0.0` release.
+Everything after that on `main` is me continuing the project past the
+assignment: a full visual redesign, polish and small fixes along the way.
+MealMate ended up as something I genuinely want other people to be able to
+use, so the repository keeps moving. The commit history shows the work as it
+happened.
+
 ## 2. What it does
 
 There are two roles in the system: normal users and admins.
