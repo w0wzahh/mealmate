@@ -3,7 +3,7 @@ $page_title = $page_title ?? APP_NAME;
 $user       = current_user();
 $flashes    = flash_get();
 $party      = array_reduce($flashes, fn($c, $f) => $c || $f['type'] === 'party', false);
-$themes     = ['cream' => 'Cream', 'matcha' => 'Matcha', 'berry' => 'Berry', 'midnight' => 'Midnight'];
+$themes     = ['paper' => 'Paper', 'matcha' => 'Matcha', 'ember' => 'Ember', 'midnight' => 'Midnight'];
 $route      = trim((string)($_GET['url'] ?? ''), '/');
 $route      = explode('/', $route)[0];
 $navActive  = [
@@ -20,7 +20,7 @@ $navActive  = [
 ][$route] ?? (str_starts_with($route, 'admin') ? 'admin' : '');
 ?>
 <!DOCTYPE html>
-<html lang="en" data-theme="cream">
+<html lang="en" data-theme="paper">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,14 +28,20 @@ $navActive  = [
 try {
   const savedTheme = localStorage.getItem('mm-theme');
   document.documentElement.dataset.theme =
-    ['cream', 'matcha', 'berry', 'midnight'].includes(savedTheme) ? savedTheme : 'cream';
+    ['paper', 'matcha', 'ember', 'midnight'].includes(savedTheme) ? savedTheme : 'paper';
 } catch (error) {
-  document.documentElement.dataset.theme = 'cream';
+  document.documentElement.dataset.theme = 'paper';
 }
+document.documentElement.classList.add('mo-js');
+setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);
 </script>
 <title><?= e($page_title) ?> · <?= e(APP_NAME) ?></title>
 <link rel="icon" type="image/svg+xml" href="<?= url('uploads/deco_cook.svg') ?>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=DM+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
+<script type="module" src="<?= url('assets/moments/moments.js') ?>"></script>
 <?= $extra_head ?? '' ?>
 </head>
 <body<?= $party ? ' data-party="1"' : '' ?>>
@@ -43,7 +49,7 @@ try {
 <header class="site-header">
   <div class="wrap nav-wrap">
     <a class="logo" href="<?= url('') ?>">
-      <span class="logo-symbol"><img src="<?= url('uploads/deco_cook.svg') ?>" alt="" width="34" height="34"></span>
+      <span class="logo-symbol"><span class="mark" data-mark="arc" aria-hidden="true"></span></span>
       <span class="logo-copy"><strong>MealMate</strong></span>
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu"
@@ -100,7 +106,7 @@ try {
         <?php foreach ($themes as $key => $label): ?>
           <button type="button" class="swatch" data-set-theme="<?= $key ?>"
                   title="<?= $label ?>" aria-label="<?= $label ?> theme"
-                  aria-pressed="<?= $key === 'cream' ? 'true' : 'false' ?>">
+                  aria-pressed="<?= $key === 'paper' ? 'true' : 'false' ?>">
             <span class="theme-dot" data-dot="<?= $key ?>"></span>
           </button>
         <?php endforeach; ?>
@@ -131,9 +137,53 @@ try {
 </main>
 
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <span class="footer-brand"><img src="<?= url('uploads/deco_cook.svg') ?>" alt="" width="18" height="18"> <?= e(APP_NAME) ?></span>
-    <span class="footer-note">A uni project, built with PHP &amp; MySQL</span>
+  <div class="wrap">
+    <div class="closing-cta">
+      <h2>Find tonight's dinner.</h2>
+      <a class="btn btn-primary btn-xl" href="<?= url('') ?>">Browse recipes <?= icon('arrow-right') ?></a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-brand-col">
+        <a class="logo" href="<?= url('') ?>">
+          <span class="logo-symbol"><span class="mark" data-mark="arc" aria-hidden="true"></span></span>
+          <span class="logo-copy"><strong>MealMate</strong></span>
+        </a>
+        <p class="footer-lede">Recipes, meal plans and one shopping list for the whole week.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Cook</h4>
+        <ul>
+          <li><a href="<?= url('') ?>">Browse recipes</a></li>
+          <li><a href="<?= url('planner') ?>">Meal planner</a></li>
+          <li><a href="<?= url('shopping') ?>">Shopping list</a></li>
+          <li><a href="<?= url('favorites') ?>">Saved recipes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <?php if ($user): ?>
+            <li><a href="<?= url('profile') ?>">Your profile</a></li>
+            <li><a href="<?= url('recipe-new') ?>">Add a recipe</a></li>
+          <?php else: ?>
+            <li><a href="<?= url('login') ?>">Log in</a></li>
+            <li><a href="<?= url('register') ?>">Sign up</a></li>
+          <?php endif; ?>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://github.com/w0wzahh/mealmate" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.w0wzahh.link" target="_blank" rel="noopener">Portfolio</a></li>
+          <li><a href="#" id="creditsFoot" data-credits>Credits</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span><?= e(APP_NAME) ?> · built with PHP &amp; MySQL</span>
+      <span>Emre Karaaslan · w0wzahh</span>
+    </div>
   </div>
 </footer>
 

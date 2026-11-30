@@ -18,8 +18,8 @@ content, kept here for easy reading on GitHub. The app itself lives in
 | ![](screenshots/home.png) | ![](screenshots/recipe.png) |
 | **Weekly planner** | **Shopping list** |
 | ![](screenshots/planner.png) | ![](screenshots/shopping.png) |
-| **Midnight theme** | **Matcha theme** |
-| ![](screenshots/theme-midnight.png) | ![](screenshots/theme-matcha.png) |
+| **Midnight theme** | **Ember theme** |
+| ![](screenshots/theme-midnight.png) | ![](screenshots/theme-ember.png) |
 
 <p align="center">
   <img src="screenshots/mobile.png" height="560" alt="Mobile layout"><br>
@@ -55,7 +55,7 @@ There are two roles in the system: normal users and admins.
   with a star breakdown, view count, ingredients, method, comments.
 - Scale ingredient quantities from half up to 4x, print a clean recipe sheet,
   jump to a random recipe, see related recipes from the same category.
-- Switch between four colour themes (Cream, Matcha, Berry, Midnight). The
+- Switch between four colour themes (Paper, Matcha, Ember, Midnight). The
   choice is remembered between visits.
 
 ### 2.2 Things registered users can do

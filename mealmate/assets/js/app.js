@@ -23,9 +23,11 @@ if (navToggle && mainNav) {
   });
 }
 
-const validThemes = ['cream', 'matcha', 'berry', 'midnight'];
+const validThemes = ['paper', 'matcha', 'ember', 'midnight'];
 function applyTheme(name) {
-  if (!validThemes.includes(name)) name = 'cream';
+  const legacy = { cream: 'paper', berry: 'ember' };
+  if (legacy[name]) name = legacy[name];
+  if (!validThemes.includes(name)) name = 'paper';
   document.documentElement.dataset.theme = name;
   try {
     localStorage.setItem('mm-theme', name);
@@ -42,7 +44,10 @@ function applyTheme(name) {
 document.querySelectorAll('[data-set-theme]').forEach((b) =>
   b.addEventListener('click', () => applyTheme(b.dataset.setTheme))
 );
-applyTheme(document.documentElement.dataset.theme || 'cream');
+applyTheme(document.documentElement.dataset.theme || 'paper');
+
+const enterRoot = document.querySelector('[data-enter]');
+if (enterRoot) requestAnimationFrame(() => requestAnimationFrame(() => enterRoot.classList.add('entered')));
 
 function bindRowDelete(container) {
   container.addEventListener('click', (e) => {
@@ -108,6 +113,8 @@ if (creditsModal && creditsOpen) {
     if (creditsModal.open) creditsModal.close();
   };
   creditsOpen.addEventListener('click', openModal);
+  document.querySelectorAll('[data-credits]').forEach((el) =>
+    el.addEventListener('click', (e) => { e.preventDefault(); openModal(); }));
   creditsClose?.addEventListener('click', closeModal);
   creditsModal.addEventListener('click', (e) => {
     if (e.target === creditsModal) closeModal();

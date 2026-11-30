@@ -1,8 +1,8 @@
-<section class="home-hero">
+<section class="home-hero" data-enter>
   <div class="hero-copy">
-    <p class="eyebrow"><span class="eyebrow-mark"></span> Recipes · meal plans · shopping lists</p>
-    <h1>What are we<br><em>cooking tonight?</em></h1>
-    <p class="hero-intro">Save the recipes you like, plan out the week, and get a shopping list without touching a spreadsheet.</p>
+    <p class="eyebrow"><span class="eyebrow-mark"></span> For home cooks</p>
+    <h1 class="mo-lt__type" data-moment="liquid-type" data-moment-opts='{"strength":0.9,"radius":0.35}'>Recipes and meal plans for weeknights</h1>
+    <p class="hero-intro">Save the dishes you love, lay out next week in a few taps, and the shopping list writes itself.</p>
     <form class="hero-search" method="get" action="<?= url('') ?>" role="search">
       <label class="sr-only" for="homeSearch">Search recipes and ingredients</label>
       <?= icon('search') ?>
@@ -12,44 +12,61 @@
     </form>
     <div class="hero-quickline">
       <a href="<?= url('recipe-random') ?>"><?= icon('shuffle') ?> Surprise me</a>
-      <span><?= count($categories) ?> categories</span>
+      <span><?= $totalCount ?> recipes in the kitchen so far</span>
     </div>
   </div>
-  <?php if ($featured):
-    $featuredImg = recipe_image_url($featured['image_path']); ?>
-    <a class="hero-feature" href="<?= url('recipe/' . (int)$featured['id']) ?>">
-      <div class="hero-feature-art">
-        <span class="feature-label"><?= icon('sparkles') ?> Most viewed</span>
-        <?php if ($featuredImg): ?>
-          <img src="<?= e($featuredImg) ?>" alt="<?= e($featured['title']) ?>">
-        <?php else: ?>
-          <img src="<?= url('uploads/deco_plate.svg') ?>" alt="">
-        <?php endif; ?>
-        <span class="feature-index">MM · <?= str_pad((string)$featured['id'], 2, '0', STR_PAD_LEFT) ?></span>
-      </div>
-      <div class="hero-feature-copy">
-        <div>
-          <span class="eyebrow"><?= e($featured['category']) ?> <span>·</span> by <?= e($featured['author']) ?></span>
-          <h2><?= e($featured['title']) ?></h2>
-          <p><?= icon('clock') ?> <?= total_minutes($featured) ?> min <span>·</span>
-             <?= icon('star-solid') ?> <?= $featured['avg_rating'] !== null
-                 ? number_format((float)$featured['avg_rating'], 1) : 'New' ?></p>
+  <div class="hero-art" role="img" aria-label="MealMate's recipe list and a note about this week's plan">
+    <div class="ly-piece ly-main d-win" aria-hidden="true">
+      <div class="d-win-bar"><span class="d-win-dots"><i></i><i></i><i></i></span><span>MealMate · Browse</span></div>
+      <div class="d-win-body">
+        <div class="d-side">
+          <span class="is-on"><i></i>Browse</span><span><i></i>Planner</span><span><i></i>Shopping</span><span><i></i>Saved</span>
+          <span class="d-side-label">Categories</span>
+          <?php foreach (array_slice($categories, 0, 3) as $c): ?>
+            <span><i></i><?= e($c['name']) ?></span>
+          <?php endforeach; ?>
         </div>
-        <span class="feature-arrow"><?= icon('arrow-right') ?></span>
+        <div class="d-main">
+          <div class="d-main-head"><h4>All recipes</h4><span class="d-btn">New recipe</span></div>
+          <div class="d-tabs"><span class="is-on">Everything</span><span>Top rated</span><span>Quick</span></div>
+          <div class="d-rows">
+            <?php foreach (array_slice($picks ?: $recipes, 0, 6) as $i => $r):
+              $thumb = recipe_image_url($r['image_path']);
+              $chip  = $r['avg_rating'] !== null ? '★ ' . number_format((float)$r['avg_rating'], 1) : 'New';
+              $cls   = $i === 1 ? 'd-chip d-chip--low' : ($r['avg_rating'] !== null && (float)$r['avg_rating'] >= 4.5 ? 'd-chip d-chip--hot' : 'd-chip'); ?>
+              <div class="d-row">
+                <?php if ($thumb): ?>
+                  <img class="d-thumb" src="<?= e($thumb) ?>" alt="">
+                <?php else: ?>
+                  <span class="d-thumb" style="background:<?= ['var(--pastel-rose)', 'var(--pastel-mint)', 'var(--pastel-sky)', 'var(--pastel-sand)', 'var(--pastel-lilac)', 'var(--pastel-mint)'][$i % 6] ?>"></span>
+                <?php endif; ?>
+                <div><b><?= e($r['title']) ?></b><small><?= e($r['category']) ?> · by <?= e($r['author']) ?></small></div>
+                <span class="d-num"><?= total_minutes($r) ?>m</span>
+                <span class="<?= $cls ?>"><?= $chip ?></span>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        </div>
       </div>
-    </a>
-  <?php endif; ?>
+    </div>
+    <div class="ly-piece ly-note" aria-hidden="true">
+      <h5>This week's plan <span class="d-chip d-chip--hot">11 meals</span></h5>
+      <div class="d-note-line"><i>✓</i><span><b>Carbonara</b> on Tuesday</span></div>
+      <div class="d-note-line"><i>✓</i><span><b>57 items</b> on the list</span></div>
+      <div class="d-note-line"><i class="warn">!</i><span>Saturday still <b>empty</b></span></div>
+    </div>
+  </div>
 </section>
 
-<section class="category-section" aria-label="Browse by category">
-  <div class="category-heading">
-    <div>
-      <p class="eyebrow">Categories</p>
-      <h2>What are you in the mood for?</h2>
-    </div>
-    <span class="category-note">Or keep scrolling, everything is below.</span>
+<section class="browse-surface" aria-label="Browse recipes">
+<div class="category-heading">
+  <div>
+    <p class="eyebrow">Categories</p>
+    <h2>What are you in the mood for?</h2>
   </div>
-  <div class="category-chips">
+  <span class="category-note">Or keep scrolling, everything is below.</span>
+</div>
+<div class="category-chips">
     <a class="category-chip<?= $category === 0 ? ' selected' : '' ?>" href="<?= url('') ?>">
       <span class="category-chip-mark"><?= icon('sparkles') ?></span> Everything
     </a>
@@ -61,24 +78,7 @@
       </a>
     <?php endforeach; ?>
   </div>
-</section>
-
-<?php if ($picks): ?>
-<section class="picks">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">Top rated</p>
-      <h2><?= icon('star-solid') ?> Community favourites</h2>
-    </div>
-    <span class="section-aside">Rated by people who cooked them</span>
-  </div>
-  <div class="grid cards">
-    <?php foreach ($picks as $r) echo recipe_card($r); ?>
-  </div>
-</section>
-<?php endif; ?>
-
-<section class="recipe-discovery">
+<div class="recipe-discovery">
   <div class="section-heading">
     <div>
       <p class="eyebrow">All recipes</p>
@@ -123,7 +123,7 @@
       <a class="filter-reset" href="<?= url('') ?>">Clear filters</a>
     <?php endif; ?>
   </form>
-</section>
+</div>
 
 <?php if (!$recipes): ?>
   <div class="empty">
@@ -149,3 +149,40 @@
     <?php endfor; ?>
   </nav>
 <?php endif; ?>
+</section>
+
+<?php if ($picks): ?>
+<section class="picks">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Top rated</p>
+      <h2>Community favourites</h2>
+    </div>
+    <span class="section-aside">Rated by people who cooked them</span>
+  </div>
+  <div class="grid cards">
+    <?php foreach ($picks as $r) echo recipe_card($r); ?>
+  </div>
+</section>
+<?php endif; ?>
+
+<section class="dark-band" data-moment="iris-opens" data-moment-opts='{"from":"base"}'>
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow-mark"></span> The planner</p>
+    <h2>The week, laid out.</h2>
+    <p class="band-lead">Seven days, three slots, one shopping list at the end. Drop a recipe into any meal and the list updates itself.</p>
+    <div class="band-week" aria-hidden="true">
+      <div class="band-day"><span class="band-day-label">Mon</span><span class="band-slot">Carbonara</span><span class="band-slot is-empty">+</span><span class="band-slot">Tomato soup</span></div>
+      <div class="band-day"><span class="band-day-label">Tue</span><span class="band-slot is-empty">+</span><span class="band-slot is-hot">Goulash</span><span class="band-slot is-empty">+</span></div>
+      <div class="band-day"><span class="band-day-label">Wed</span><span class="band-slot">Pancakes</span><span class="band-slot">Caesar salad</span><span class="band-slot">Stir fry</span></div>
+      <div class="band-day"><span class="band-day-label">Thu</span><span class="band-slot is-empty">+</span><span class="band-slot">Lentil curry</span><span class="band-slot is-empty">+</span></div>
+      <div class="band-day"><span class="band-day-label">Fri</span><span class="band-slot">Shakshuka</span><span class="band-slot is-empty">+</span><span class="band-slot">Pizza night</span></div>
+      <div class="band-day"><span class="band-day-label">Sat</span><span class="band-slot is-empty">+</span><span class="band-slot is-empty">+</span><span class="band-slot is-empty">+</span></div>
+      <div class="band-day"><span class="band-day-label">Sun</span><span class="band-slot">Roast chicken</span><span class="band-slot">Roast chicken</span><span class="band-slot is-empty">+</span></div>
+    </div>
+    <div class="band-foot">
+      <a class="btn" href="<?= url('planner') ?>">Open the planner <?= icon('arrow-right') ?></a>
+      <p class="band-note"><?= current_user() ? 'Your week is one tap away' : 'Free with your account' ?></p>
+    </div>
+  </div>
+</section>
