@@ -1,3 +1,5 @@
 ZNA3O4.zip
 ~$*
 *.tmp
+
+.playwright-cli/
