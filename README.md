@@ -19,7 +19,7 @@ content, kept here for easy reading on GitHub. The app itself lives in
 | **Weekly planner** | **Shopping list** |
 | ![](screenshots/planner.png) | ![](screenshots/shopping.png) |
 | **Midnight theme** | **Mobile** |
-| ![](screenshots/theme-midnight.png) | ![](screenshots/mobile.png) |
+| <img src="screenshots/theme-midnight.png" height="290" alt="Midnight theme"> | <img src="screenshots/mobile.png" height="290" alt="Mobile layout"> |
 
 ## 1. What is MealMate?
 
